@@ -1,7 +1,7 @@
 ### Requirements:
 * CMAKE >=v3.x https://cmake.org/
 * MS Research Detours Express V3.0 http://research.microsoft.com/en-us/projects/detours/
-* Windows SDK (To build Detours)
+* Windows SDK (To build Detours) https://dev.windows.com/en-us/downloads/windows-10-sdk
 * Visual Studio (or NMAKE, to build Detours)
 * Some knowledge of building software from source.
 
