@@ -7,6 +7,7 @@
 
 ## Build Detours
 Detours is the library upon which Intercept works, when you download Detours from the above link it will be in source form and must be built.
+
 1. Run the Developer Command Prompt for VS (Alternatively set up your environment for NMAKE.) 
 2. Change directory to the location of the Detours source.
 3. Run "nmake"
