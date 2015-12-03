@@ -1,9 +1,6 @@
 ### Q: What is this?
 A: Intercept is a C++ binding interface to the Real Virtuality's scripting engine. It provides a direct interface to SQF data and functions in native code.
 
-### Q: How does it work?
-A: 
-
 ### Q: How will this improve performance?
 A: Intercept provides many, many possibilities for mods to improve their performance. Native code, combined with game data being represented as more efficient native data types, offers potentially large performance improvements over SQF alone.
 Additionally client DLLs can be entirely threaded.
