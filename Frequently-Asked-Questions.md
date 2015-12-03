@@ -13,3 +13,7 @@ Always keep in mind where your mods come from: only download mods from trustwort
 
 ### Q: Can this be used in missions?
 A: While it is technically possible to allow DLL loading from missions, this will most likely not be implemented due to the chance of malicious code being distributed.
+
+### Q: How can I use this?
+A: Check out the link in the sidebar for building and installing Intercept.    
+Mind, at the time of writing Intercept is not feature-complete (or even feature-started) and only 3 in-game commands have been implemented.
