@@ -30,3 +30,9 @@ Detours is the library upon which Intercept works, when you download Detours fro
 ### Problems building Intercept
 * Make sure you're using C++ 11.
 * Ensure Detours is built and the CMakeFiles point to the correct location.
+
+## Installing Intercept
+
+1. Create an addon folder for intercept (i.e. @intercept/addons in the arma root folder) and place the pbo and dlls in the appropriate locations. (dlls in @intercept, pbo in addons.)
+2. Intercept will load and hook the game engine on (before?) the game loads, but you need to tell Intercept to load your client dll.
+3. Execute "intercept" callExtension "load_extension:the\relative\path\to\your.dll" to load your dll. In the case of the default example dll this would be "intercept" callExtension "load_extension:example_dll.dll"
