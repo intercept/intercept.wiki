@@ -23,3 +23,8 @@ Detours is the library upon which Intercept works, when you download Detours fro
 7. Click Generate.
 8. Navigate to the location you specified in Browse Build... and open Intercept.sln
 9. Right click the solution and click Build, the generated dlls will be in the original source location, in a folder named  build/win32.
+10. Pack the pbo structure in the rv folder in the original source location.
+
+### Problems building Intercept
+* Make sure you're using C++ 11.
+* Ensure Detours is built and the CMakeFiles point to the correct location.
