@@ -1,5 +1,3 @@
-#Coding Standards
-
 ##Code Indentation
 
 All indents should be four normal spaces.
