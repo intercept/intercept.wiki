@@ -47,7 +47,27 @@ else {
 for(auto it : some_list_) {
     // blah blah
 }
+
+void some_function() {
+    // implementation
+}
 ```
+
+##Namespaces
+
+All namespaces should be descendents of `intercept::`. Namespaces that are meant to hold internal or implementation specific code not exposed readily to end users should be prefixed with two (2) underscores `__`.
+
+```c++
+namespace intercept {
+    namespace __my_helpers {
+        // internal helper functions
+    }
+    namespace my_functionality {
+        // exposed namespace that might implement above helpers
+    }
+}
+```
+
 ##Classes
 
 All classes should strictly maintain separation between declarations and definitions. There should always be a corresponding `.cpp` file for every `.hpp` file that defines a class.
@@ -69,4 +89,18 @@ protected:
 
 //test_class.cpp
 test_class::test_class(uint32_t init_) : _val(init_) {};
+```
+
+##Templates
+
+All templates should use capital letters or words that start with capital letters that describe what they are are templating.
+
+Example:
+
+```c++
+template<typename T, size_t Size>
+class stack_array {
+public:
+    T array_holder[Size];
+};
 ```
