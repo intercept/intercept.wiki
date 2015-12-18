@@ -70,7 +70,7 @@ namespace intercept {
 
 ##Classes
 
-All classes should strictly maintain separation between declarations and definitions. There should always be a corresponding `.cpp` file for every `.hpp` file that defines a class.
+All classes should strictly maintain separation between declarations and definitions. There should always be a corresponding `.cpp` file for every `.hpp` file that defines a class. Furthermore it is recommended, but not required that all classes be implemented in their own declaration and definition files. Developers should make judgement calls on when they feel a class should be split out into its own files.
 
 ###Protected/Private Members/Methods
 
