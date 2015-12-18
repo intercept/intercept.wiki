@@ -50,6 +50,8 @@ for(auto it : some_list_) {
 ```
 ##Classes
 
+All classes should strictly maintain separation between declarations and definitions. There should always be a corresponding `.cpp` file for every `.hpp` file that defines a class.
+
 ###Protected/Private Members/Methods
 
 All protected/private members and methods should be prefixed with a single `_` to provide easy identification that the value is not in the public scope.
