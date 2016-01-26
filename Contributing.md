@@ -1,0 +1,60 @@
+# Contributing to Intercept
+We are always welcoming to new contributors to intercept. If you wish to help, here are a few things we are looking to get help with:
+* Writing wrapper functions
+* Writing wraper documentation
+
+These are at the time of writing (Jan 26th 2016) the priority. Some basic information before you can get started:
+
+## Slack Channel
+We have a Slack channel on the ace3public Slack channel. This channel (and team) is open to anyone to join. Visit http://slackin.ace3mod.com to sign up. The channel name is #intercept.
+
+## Tracking Progress
+We automatically track our wrapper todo list on the GitHub [issue tracker](https://github.com/NouberNou/intercept/issues/13). This shows the wrapper methods we have yet to do, and the ones already completed. It also shows the percentage done.
+
+## Wrapper Examples
+Here is an example of a wrapper method: 
+```c++ 
+void add_curator_addons(const object curator_object_, const std::vector<std::string>& addons_) {
+    std::vector<game_value> addons;
+    for (std::string addon : addons_) {
+        addons.push_back(game_value(addon));
+    }
+    host::functions.invoke_raw_binary(client::__sqf::binary__addcuratoraddons__object__array__ret__nothing, curator_object_, addons);
+}
+```
+
+```c++
+std::vector<object> curator_editable_objects(const object curator_module_) {
+     return __helpers::__convert_to_objects_vector(host::functions.invoke_raw_unary(client::__sqf::unary__curatoreditableobjects__object__ret__array, curator_module_));
+}
+```
+
+## Wrapper documentation
+Wrapper documentation goes into the declaration file (.hpp). Here is an example:
+```c++
+        /**
+        * Returns list of intersections with surfaces from begPosASL to endPosASL.
+        * If there is ground intersection, it is also included. Works on units. Works underwater.
+        * Doesn't return intersection with sea surface. Hardcoded max distance: 5000m.
+        * Biki: https://community.bistudio.com/wiki/lineIntersectsSurfaces
+        *
+        * @params begin_pos_asl_: PositionASL - virtual line start
+        * @params end_pos_asl_: PositionASL - virtual line end
+        * @params ignore_obj1_ (Optional) first object to ignore or objNull: Default: objNull
+        * @params ignore_obj2_ (Optional) second object to ignore or objNull: Default: objNull
+        * @params sort_mode_ (Optional): true: closest to furthest, false: furthest to closest. Default: true
+        * @params max_results_ (Optional) Max results to return. -1 to return every result. Default: 1
+        * @params lod1_ (Optional) Primary LOD to look for intersection. Default: "VIEW"
+        * @params lod2_ (Optional) Secondary LOD to look for intersection. Default: "FIRE"
+        *
+        * @returns vector of intersections in format [[intersectPosASL, surfaceNormal, intersectObj, parentObject],...]
+        */
+        intersect_surfaces_list line_intersects_surfaces(const vector3 &begin_pos_asl_, const vector3 &end_pos_asl_, const object& ignore_obj1_, const object& ignore_obj2_, bool sort_mode_, int max_results_, const std::string &lod1_, const std::string &lod2_);
+```
+
+## Notes
+* Wrapper functions should follow the code standards
+* Use default parameters over overloading paramers
+* Use the `.editorconfig`. You can often enable it as a plugin in your prefered text editor or IDE
+* At the time of writing, new wrapper methods go into the uncatagorized.cpp (implementation) and .hpp (declaration) files. We have a script to autmatically sort them at a later date.
+* You can find the SQF wrapper implementations in the [src/client/intercept/client/sqf](/noubernou/intercept/blob/master/src/client/intercept/client/sqf/) directory
