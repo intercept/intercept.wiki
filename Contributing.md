@@ -1,7 +1,7 @@
 # Contributing to Intercept
 We are always welcoming to new contributors to intercept. If you wish to help, here are a few things we are looking to get help with:
 * Writing wrapper functions
-* Writing wraper documentation
+* Writing wrapper documentation
 
 These are at the time of writing (Jan 26th 2016) the priority. Make sure you check the [Coding Standards](https://github.com/NouberNou/intercept/wiki/Coding-Standards). Some basic information before you can get started:
 
