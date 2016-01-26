@@ -3,7 +3,7 @@ We are always welcoming to new contributors to intercept. If you wish to help, h
 * Writing wrapper functions
 * Writing wraper documentation
 
-These are at the time of writing (Jan 26th 2016) the priority. Some basic information before you can get started:
+These are at the time of writing (Jan 26th 2016) the priority. Make sure you check the [Coding Standards]. Some basic information before you can get started:
 
 ## Slack Channel
 We have a Slack channel on the ace3public Slack channel. This channel (and team) is open to anyone to join. Visit [slackin.ace3mod.com](http://slackin.ace3mod.com) to sign up. The channel name is #intercept. Here we discuss the progress and direction of Intercept, and assist anyone with contributing to the project or writing their own Intercept Plugin.
