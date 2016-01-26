@@ -6,7 +6,7 @@ We are always welcoming to new contributors to intercept. If you wish to help, h
 These are at the time of writing (Jan 26th 2016) the priority. Some basic information before you can get started:
 
 ## Slack Channel
-We have a Slack channel on the ace3public Slack channel. This channel (and team) is open to anyone to join. Visit (slackin.ace3mod.com)[http://slackin.ace3mod.com] to sign up. The channel name is #intercept. Here we discuss the progress and direction of Intercept, and assist anyone with contributing to the project or writing their own Intercept Plugin.
+We have a Slack channel on the ace3public Slack channel. This channel (and team) is open to anyone to join. Visit [slackin.ace3mod.com](http://slackin.ace3mod.com) to sign up. The channel name is #intercept. Here we discuss the progress and direction of Intercept, and assist anyone with contributing to the project or writing their own Intercept Plugin.
 
 ## Tracking Progress
 We automatically track our wrapper todo list on the GitHub [issue tracker](https://github.com/NouberNou/intercept/issues/13). This shows the wrapper methods we have yet to do, and the ones already completed. It also shows the percentage done.
