@@ -58,3 +58,10 @@ Wrapper documentation goes into the declaration file (.hpp). Here is an example:
 * Use the `.editorconfig`. You can often enable it as a plugin in your prefered text editor or IDE
 * At the time of writing, new wrapper methods go into the uncatagorized.cpp (implementation) and .hpp (declaration) files. We have a script to autmatically sort them at a later date.
 * You can find the SQF wrapper implementations in the [src/client/intercept/client/sqf](/noubernou/intercept/blob/master/src/client/intercept/client/sqf/) directory
+
+## Travis-CI
+We are running Travis-CI to perform a number of tasks upon Pull Requests and pushes to the master branch. Among the earlier mentioned progress tracking, we also parse the wrapper implementation and check against small number of rules. To avoid Travis-CI triggering a failed build, here is what to watch out for:
+* Both the implementation and declaration exists within the correct space (implemenation in .cpp, declaration in .hpp). Also, ensure the name of the file is the same (a.cpp and a.hpp is correct, while a.cpp and b.hpp is incorrect).
+* Default parameters belong in the declaration. Travis-CI will output a warning for this instead of a build error.
+* Duplicate implemenations or declarations.
+* Function contracts. They should match between implementation and declaration.
