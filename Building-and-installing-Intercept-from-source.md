@@ -6,7 +6,7 @@
 ## Build Intercept
 1. Navigate to the location you have downloaded the Intercept source to.
 2. Navigate to and run cmake-gui.exe (in the place where you downloaded cmake to.) The rest of this guide assumes you're using the GUI.
-4. Click Browse Source... and locate the root folder where Intercept's source is located.
+4. Click Browse Source... and locate the root folder where Intercept's source is located. ​*(`/vcproj` folder recommended)*​
 5. Click Browse Build... and select a folder for the makefiles to be created.
 6. Select the version of Visual Studio you have installed ensuring you use the x86 version. (MinGW makefiles should also work, assuming you force it to use CPP 11 standard.)
 7. Click Generate.
