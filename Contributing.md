@@ -58,7 +58,7 @@ This is then genered into html using [doxygen](https://www.stack.nl/~dimitri/dox
 
 ## Notes
 * Wrapper functions (and all other code in intercept) should follow the [Coding Standards](https://github.com/NouberNou/intercept/wiki/Coding-Standards)
-* Use default parameters over overloading paramers
+* Use overloaded functions before default parameters if the SQF function can have optional parameters.
 * Use the `.editorconfig`. You can often enable it as a plugin in your prefered text editor or IDE
 * At the time of writing, new wrapper methods go into the uncatagorized.cpp (implementation) and .hpp (declaration) files. We have a script to autmatically sort them at a later date.
 * You can find the SQF wrapper implementations in the [src/client/intercept/client/sqf](/noubernou/intercept/blob/master/src/client/intercept/client/sqf/) directory
