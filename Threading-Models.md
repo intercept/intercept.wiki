@@ -10,11 +10,11 @@ When an SQF function executes in Intercept it will wait (one way or the other, a
 
 There are two basic thread models in Intercept. The two models are designed to give either ease of programming or a more fine grained control of when you are blocking the games execution. A client plugin has to decide which threading mode to use at compile time by setting a definition flag.
 
-## Basic Mode (Implicitly Thread Safe)
+### Basic Mode (Implicitly Thread Safe)
 
 Basic mode is currently _*not*_ the default threading mode in Intercept. The reason for this is that the performance overhead is more significant. The reason for that is because each SQF function call in Intercept checks a thread lock and will attempt to gain a thread lock if it doesn't have one. This lock will wait for the next open period of invocation, which is the 3ms per frame that Intercept is allowed to execute. You are not guaranteed that each command will execute in the same frame. The upside to this is that you can code calls to SQF without worrying about locking specifically for the game. You can spawn as many threads as you wish in your plugin and the code will always execute in a thread safe manner.
 
-## Advanced Mode (Implicitly NOT Thread Safe)
+### Advanced Mode (Implicitly NOT Thread Safe)
 
 The advanced mode is the best way to control blocking of the RV Engine and insuring your plugin code executes in a timely and concurrent frame manner. Each call has no implicit thread safety, and will call directly into the engine. This is fine if you are executing code solely in events raised from the engine itself, as all of those events execute in a blocking context, and until the code finishes its execution path for that event the game engine is blocked. If you are spawning your own threads though you need to take blocking the engine into your own hands. This is achieved using the `intercept::client::invoker_lock` class. It operates in a similar way to the `std::lock_guard` in the STD C++ library and it is incredibly simple to use as shown in the example below.
 
