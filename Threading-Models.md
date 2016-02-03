@@ -70,3 +70,5 @@ void thread_func() {
     }
 }
 ```
+
+In this mode, game execution is blocked (as well as any other Intercept plugins trying to access the game) until the `invoker_lock` object goes out of scope.
