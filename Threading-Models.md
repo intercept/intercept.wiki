@@ -54,7 +54,7 @@ void thread_func() {
 }
 ```
 
-The `thread_lock` class can also be passed a boolean in it's constructor to delay locking until locking is explicitly called. An example is given below.
+The `invoker_lock` class can also be passed a boolean in it's constructor to delay locking until locking is explicitly called. An example is given below.
 
 ```c++
 using namespace intercept;
