@@ -31,3 +31,21 @@ void thread_func() {
     }
 }
 ```
+
+As seen, `thread_lock` is a current scope only lock, as soon as the `thread_lock` object leaves the scope it was declared in, the lock is released. It is impossible to copy the lock, or move the lock, and as such it is incredibly safe in releasing the lock and preventing hanging execution from client plugins. Extending the example above to show a loop that sleeps and doesn't eat the process shows how you can use unnamed scopes to control locking.
+
+```c++
+using namespace intercept;
+
+void thread_func() {
+    while (true) {
+        { // unnamed scope
+            // initializes and obtains a lock during the next available invocation period
+            client::invoker_lock thread_lock;
+            // call an SQF function
+            sqf::side_chat(sqf::player(), "Hello Threaded World!");
+        } // thread_lock now goes out of scope, releasing the lock.
+        sleep(250);
+    }
+}
+```
