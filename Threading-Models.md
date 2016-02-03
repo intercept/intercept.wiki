@@ -49,3 +49,24 @@ void thread_func() {
     }
 }
 ```
+
+The `thread_lock` class can also be passed a boolean in it's constructor to delay locking until locking is explicitly called. An example is given below.
+
+```c++
+using namespace intercept;
+
+void thread_func() {
+    while (true) {
+        {
+            // initializes a lock object, but delays locking until we call the lock method
+            client::invoker_lock thread_lock(true);
+            if(some_condition) {
+                thread_lock.lock(); // now obtain a lock
+                sqf::side_chat(sqf::player(), "Conditionally Hello Threaded World!");
+            }
+            // thread_lock now goes out of scope, releasing the lock (if it was obtained).
+        }
+        sleep(250);
+    }
+}
+```
