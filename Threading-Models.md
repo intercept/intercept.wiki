@@ -12,11 +12,15 @@ There are two basic thread models in Intercept. The two models are designed to g
 
 ### Basic Mode (Implicitly Thread Safe)
 
-Basic mode is currently _*not*_ the default threading mode in Intercept. The reason for this is that the performance overhead is more significant. The reason for that is because each SQF function call in Intercept checks a thread lock and will attempt to gain a thread lock if it doesn't have one. This lock will wait for the next open period of invocation, which is the 3ms per frame that Intercept is allowed to execute. You are not guaranteed that each command will execute in the same frame. The upside to this is that you can code calls to SQF without worrying about locking specifically for the game. You can spawn as many threads as you wish in your plugin and the code will always execute in a thread safe manner.
+Basic mode is currently the default threading model in Intercept. The reason for this is that the performance overhead is more significant. The reason for that is because each SQF function call in Intercept checks a thread lock and will attempt to gain a thread lock if it doesn't have one. This lock will wait for the next open period of invocation, which is the 3ms per frame that Intercept is allowed to execute. You are not guaranteed that each command will execute in the same frame. The upside to this is that you can code calls to SQF without worrying about locking specifically for the game. You can spawn as many threads as you wish in your plugin and the code will always execute in a thread safe manner.
 
 ### Advanced Mode (Implicitly NOT Thread Safe)
 
-The advanced mode is the best way to control blocking of the RV Engine and insuring your plugin code executes in a timely and concurrent frame manner. Each call has no implicit thread safety, and will call directly into the engine. This is fine if you are executing code solely in events raised from the engine itself, as all of those events execute in a blocking context, and until the code finishes its execution path for that event the game engine is blocked. If you are spawning your own threads though you need to take blocking the engine into your own hands. This is achieved using the `intercept::client::invoker_lock` class. It operates in a similar way to the `std::lock_guard` in the STD C++ library and it is incredibly simple to use as shown in the example below.
+The advanced mode is the best way to control blocking of the RV Engine and ensuring your plugin code executes in a timely and concurrent frame manner. Each call has no implicit thread safety, and will call directly into the engine. 
+
+This mode can be enabled by defining an environment variable during compilation in your plugin called `INTERCEPT_NO_THREAD_SAFETY`.
+
+This is mode is optimal if you are executing code solely in events raised from the engine itself, as all of those events execute in a blocking context, and until the code finishes its execution path for that event the game engine is blocked. This means there is no incurred overhead of trying to safely obtain a lock during each SQF function call. If you are spawning your own threads though you need to take blocking the engine into your own hands. This is achieved using the `intercept::client::invoker_lock` class. It operates in a similar way to the `std::lock_guard` in the STD C++ library and it is incredibly simple to use as shown in the example below.
 
 ```c++
 using namespace intercept;
