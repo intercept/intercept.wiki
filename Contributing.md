@@ -3,16 +3,16 @@ We are always welcoming to new contributors to intercept. If you wish to help, h
 * Writing wrapper functions
 * Writing wrapper documentation
 
-These are at the time of writing (Jan 26th 2016) the priority. Make sure you check the [Coding Standards](https://github.com/NouberNou/intercept/wiki/Coding-Standards). Some basic information before you can get started:
+These are at the time of writing (Jan 26th 2016) the priority. Make sure you check the [Coding Standards](https://github.com/intercept/intercept/wiki/Coding-Standards). Some basic information before you can get started:
 
 ## Help building the project
-On our wiki you will find a useful page that describes how to [build and install intercept](https://github.com/NouberNou/intercept/wiki/Building-and-installing-Intercept-from-source).
+On our wiki you will find a useful page that describes how to [build and install intercept](https://github.com/intercept/intercept/wiki/Building-and-installing-Intercept-from-source).
 
 ## Slack Channel
-We have a Slack channel on the ace3public Slack channel. This channel (and team) is open to anyone to join. Visit [slackin.ace3mod.com](http://slackin.ace3mod.com) to sign up. The channel name is #intercept. Here we discuss the progress and direction of Intercept, and assist anyone with contributing to the project or writing their own Intercept Plugin.
+We have a Slack Team available for Intercept. This team is open to anyone to join. Visit [slackin-intercept.idi-systems.com](http://slackin-intercept.idi-systems.com/) to sign up. Here we discuss the progress and direction of Intercept, and assist anyone with contributing to the project or writing their own Intercept Plugin / clients.
 
 ## Tracking Progress
-We automatically track our wrapper todo list on the GitHub [issue tracker](https://github.com/NouberNou/intercept/issues/13). This shows the wrapper methods we have yet to do, and the ones already completed. It also shows the percentage done.
+We automatically track our wrapper todo list on the GitHub [issue tracker](https://github.com/intercept/intercept/issues/13). This shows the wrapper methods we have yet to do, and the ones already completed. It also shows the percentage done.
 
 ## Wrapper Examples
 Here is an example of a wrapper method: 
@@ -61,7 +61,7 @@ This is then genered into html using [doxygen](https://www.stack.nl/~dimitri/dox
 * Use overloaded functions before default parameters if the SQF function can have optional parameters.
 * Use the `.editorconfig`. You can often enable it as a plugin in your prefered text editor or IDE
 * At the time of writing, new wrapper methods go into the uncatagorized.cpp (implementation) and .hpp (declaration) files. We have a script to autmatically sort them at a later date.
-* You can find the SQF wrapper implementations in the [src/client/intercept/client/sqf](/noubernou/intercept/blob/master/src/client/intercept/client/sqf/) directory
+* You can find the SQF wrapper implementations in the [src/client/intercept/client/sqf](/intercept/intercept/blob/master/src/client/intercept/client/sqf/) directory
 
 ## Travis-CI
 We are running Travis-CI to perform a number of tasks upon Pull Requests and pushes to the master branch. Among the earlier mentioned progress tracking, we also parse the wrapper implementation and check against small number of rules. To avoid Travis-CI triggering a failed build, here is what to watch out for:
