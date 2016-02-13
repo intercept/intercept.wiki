@@ -12,7 +12,7 @@ There are two basic thread models in Intercept. The two models are designed to g
 
 ### Basic Mode (Implicitly Thread Safe)
 
-Basic mode is currently the default threading model in Intercept. The reason for this is that the performance overhead is more significant. The reason for that is because each SQF function call in Intercept checks a thread lock and will attempt to gain a thread lock if it doesn't have one. This lock will wait for the next open period of invocation, which is the 3ms per frame that Intercept is allowed to execute. You are not guaranteed that each command will execute in the same frame. The upside to this is that you can code calls to SQF without worrying about locking specifically for the game. You can spawn as many threads as you wish in your plugin and the code will always execute in a thread safe manner.
+Basic mode is currently the default threading model in Intercept. The performance overhead is more significant in this mode, but execution is safer. The reason for that is because each SQF function call in Intercept checks a thread lock and will attempt to gain a thread lock if it doesn't have one. This lock will wait for the next open period of invocation, which is the 3ms per frame that Intercept is allowed to execute. You are not guaranteed that each command will execute in the same frame. The upside to this is that you can code calls to SQF without worrying about locking specifically for the game. You can spawn as many threads as you wish in your plugin and the code will always execute in a thread safe manner.
 
 ### Advanced Mode (Implicitly NOT Thread Safe)
 
