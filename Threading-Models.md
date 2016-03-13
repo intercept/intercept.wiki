@@ -8,7 +8,7 @@ When an SQF function executes in Intercept it will wait (one way or the other, a
 
 ## Thread Safety
 
-In Intercept, each call has no implicit thread safety, and will call directly into the engine unless you specifically lock the RV engine. This is achieved using the `intercept::client::invoker_lock` class. It operates in a similar way to the `std::lock_guard` in the STD C++ library and it is incredibly simple to use as shown in the example below.
+In Intercept, each call has no implicit thread safety, and will call directly into the engine unless you specifically lock the RV engine or execute code from one of the already defined events that Intercept can raise. This is achieved using the `intercept::client::invoker_lock` class. It operates in a similar way to the `std::lock_guard` in the STD C++ library and it is incredibly simple to use as shown in the example below.
 
 ```c++
 using namespace intercept;
