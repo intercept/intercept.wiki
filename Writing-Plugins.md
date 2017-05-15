@@ -1,4 +1,4 @@
-##Plugins for Intercept?
+## Plugins for Intercept
 
 Plugins in Intercept are the way that you code functionality for the game. They are referred to as plugins, because they are clients (the use plugin or client is interchangeable in this context) to the host (or core) of Intercept. The clients interact with the host to manage a number of pieces of functionality, including responding to events, synchronizing threads, and managing some types of memory.
 
