@@ -1,6 +1,6 @@
 ## Requirements:
 - [Visual Studio 2017](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
-- [CMake >=v3.x](https://cmake.org) (optional - may use Visual Studio 2017's integrated CMake)
+- [CMake](https://cmake.org) >=v3.x (optional - may use Visual Studio 2017's integrated CMake)
 - Some knowledge of building software from source.
 
 ## Build Intercept Core Project (Windows)
