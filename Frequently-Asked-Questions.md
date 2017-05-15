@@ -16,4 +16,4 @@ A: While it is technically possible to allow DLL loading from missions, this wil
 
 ### Q: How can I use this?
 A: Check out the link in the sidebar for building and installing Intercept.    
-Mind, at the time of writing Intercept is not feature-complete (or even feature-started) and only 3 in-game commands have been implemented.
+Mind, at the time of writing Intercept is not feature-complete!
