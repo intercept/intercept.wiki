@@ -1,16 +1,21 @@
 ## Requirements:
-* CMAKE >=v3.x https://cmake.org/
-* Visual Studio 2015 (or NMAKE)
-* Some knowledge of building software from source.
+- [Visual Studio 2017](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
+- [CMake >=v3.x](https://cmake.org) (optional - may use Visual Studio 2017's integrated CMake)
+- Some knowledge of building software from source.
 
 ## Build Intercept Core Project (Windows)
+### Visual Studio 2017 Integrated CMake
+1. Open Folder in Visual Studio
+2. Select "CMake" in menu bar and "Build All"
+
+### Standalone CMake
 1. Open a command prompt and navigate to the folder in which you downloaded or Git cloned out the Intercept source.
 1. Navigate to the `vcproj` dir.
 1. Run `cmake ..`.
 1. Visual Studio Project should be by default, if not use the `-G` option and choose the right CMake generator.
 1. Compile projects (Host and Client library)
 
-### Build Options
+## Build Options
 
 #### Build with Examples
 1. Clone or download the Intercept examples.
@@ -23,4 +28,4 @@ For ease of development on the host you can switch the normal compiled binary di
 
 
 ## Problems building Intercept
-* Make sure you're using C++ 11. Intercept WILL NOT WORK with anything prior to C++11 and might also use C++14 features as well.
+- Make sure you're using C++17. Intercept WILL NOT WORK with anything prior to C++17!
