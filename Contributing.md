@@ -18,17 +18,14 @@ We automatically track our wrapper [conversion coverage](https://github.com/inte
 Here is an example of a wrapper method: 
 ```c++ 
 void add_curator_addons(const object curator_object_, const std::vector<std::string>& addons_) {
-    std::vector<game_value> addons;
-    for (std::string addon : addons_) {
-        addons.push_back(game_value(addon));
-    }
-    host::functions.invoke_raw_binary(client::__sqf::binary__addcuratoraddons__object__array__ret__nothing, curator_object_, addons);
+    auto_array<game_value> addons(addons_.begin(), addons_.end());
+    host::functions.invoke_raw_binary(__sqf::binary__addcuratoraddons__object__array__ret__nothing, curator_object_, std::move(addons));
 }
 ```
 
 ```c++
 std::vector<object> curator_editable_objects(const object curator_module_) {
-     return __helpers::__convert_to_objects_vector(host::functions.invoke_raw_unary(client::__sqf::unary__curatoreditableobjects__object__ret__array, curator_module_));
+     return __helpers::__convert_to_objects_vector(host::functions.invoke_raw_unary(__sqf::unary__curatoreditableobjects__object__ret__array, curator_module_));
 }
 ```
 
