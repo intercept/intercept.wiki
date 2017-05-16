@@ -1,18 +1,18 @@
 # Contributing to Intercept
 We are always welcoming to new contributors to Intercept. If you wish to help, here are a few things we are looking to get help with:
-- Writing wrapper functions
+- [Writing wrapper functions](Writing-Wrappers)
 - Writing wrapper documentation
 
-These are at the time of writing (May 16th 2017) the priority. Make sure you check the [Coding Standards](https://github.com/intercept/intercept/wiki/Coding-Standards). Some basic information before you can get started is below.
+These are at the time of writing (May 16th 2017) the priority. Make sure you check the [Coding Standards](Coding-Standards). Some basic information before you can get started is below.
 
 ## Help building the project
-On our wiki you will find a useful page that describes how to [build and install Intercept](https://github.com/intercept/intercept/wiki/Building-and-installing-Intercept-from-source).
+On our wiki you will find a useful page that describes how to [build and install Intercept](Building-and-installing-Intercept-from-source).
 
 ## Slack Channel
 We have a Slack Team available for Intercept. This team is open to anyone to join. Visit our [slackin](http://slackin-intercept.idi-systems.com/) to sign up. Here we discuss the progress and direction of Intercept, and assist anyone with contributing to the project or writing their own Intercept Plugin / clients.
 
 ## Tracking Progress
-We automatically track our wrapper [conversion coverage](https://github.com/intercept/intercept/issues/13). This shows the wrapper methods we have yet to do, and the ones already completed. It also shows the percentage done.
+We automatically track our wrapper [conversion coverage](/intercept/intercept/issues/13). This shows the wrapper methods we have yet to do, and the ones already completed. It also shows the percentage done.
 
 ## Wrapper Examples
 Here is an example of a wrapper method: 
@@ -54,7 +54,7 @@ intersect_surfaces_list line_intersects_surfaces(const vector3 &begin_pos_asl_, 
 This is then generated into html using [doxygen](https://www.stack.nl/~dimitri/doxygen/manual/docblocks.html).
 
 ## Notes
-* Wrapper functions (and all other code in intercept) should follow the [Coding Standards](https://github.com/NouberNou/intercept/wiki/Coding-Standards)
+* Wrapper functions (and all other code in intercept) should follow the [Coding Standards](Coding-Standards)
 * Use overloaded functions before default parameters if the SQF function can have optional parameters.
 * Use the `.editorconfig`. You can often enable it as a plugin in your preferred text editor or IDE
 * At the time of writing, new wrapper methods go into the `uncategorized.cpp` (implementation) and `.hpp` (declaration) files. We have a script to automatically sort them at a later date.
