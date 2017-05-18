@@ -35,10 +35,9 @@ Opening braces should always be on the same line as their block identifier (such
 Examples:
 
 ```c++
-if(test) {
+if (test) {
     // do something
-}
-else {
+} else {
     // something else
 }
 
