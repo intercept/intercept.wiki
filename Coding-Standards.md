@@ -41,7 +41,7 @@ if (test) {
     // something else
 }
 
-for(auto it : some_list_) {
+for (auto it : some_list_) {
     // blah blah
 }
 
