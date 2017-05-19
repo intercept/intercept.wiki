@@ -53,6 +53,17 @@ __SQF(
 ).capture("Rick", return_data); // pass some data, and the return var by ref
 ```
 
+### Using `sqf::call`
+
+An alternative way of is using `sqf::call` directly.
+
+```c++
+game_value test = intercept::sqf::call(
+    intercept::sqf::player(),
+    intercept::sqf::compile("getPosASL _this")
+);
+```
+
 ### Conclusion & Caveats
 
 That is all you need to do to execute SQF inline with your C++ code! It is very simple, and robust, but remember that it does have to compile and execute this code in the SQF interpreter. Also if you are doing this from another thread you will have to wrap the macro in a lock, otherwise it can (and probably will) crash the game.
