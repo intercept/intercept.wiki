@@ -4,6 +4,60 @@ Plugins in Intercept are the way that you code functionality for the game. They 
 
 The nice thing about this setup is that clients are very disconnected, implementation wise, from Arma, and the host itself. This means that speed improvements and other things can be done in the host, and all plugins should benefit from the functionality, often without the need to even recompile and release a new plugin (we do implement a versioning system though that makes sure that if core functionality changes, your plugin will safely not load and not crash the game).
 
-# INCOMPLETE
+### Writing your Plugin
 
-"intercept" callExtension "load_extension:the\relative\path\to\your.dll"
+Writing plugins for intercept is currently limited to C++. What you want to do is to setup a DLL project of your liking and add:
+```c++
+#include "intercept.hpp"
+```
+to your files (your should be familiar with this).
+
+### Loading Plugins
+
+Loading Plugins is done by adding a new class to the config(file) value of your mod. This is shown in the examples, like the following.
+
+This goes into your PBO's `config.cpp`:
+```c++
+class Intercept {
+    class mysupercewl_project {
+        class mysupercewl_plugin {
+            pluginName = "mysupercewlplugin";
+        }
+    }
+}
+```
+
+Intercept will try to load "mysupercewl.dll" from all of the following directories until it has found it.
+```
+%ArmaRootFolder%\intercept\
+%ArmaRootFolder%\*\intercept\
+%ArmaRootFolder%\Expansion\intercept\
+%ArmaRootFolder%\Mark\intercept\
+%ArmaRootFolder%\Heli\intercept\
+%ArmaRootFolder%\Kart\intercept\
+```
+
+- `*` is a placeholder for any loaded mod folder name.
+- This could be any folder that was given in `-mod` or `-serverMod` startup parameters
+- Note: This also includes Steam Workshop folders!
+
+### Events
+
+By default intercept supports certain events such as: `preStart`, `preInit` and `postInit`. These functions can be implemented by each plugin and all of them will be called.
+
+Any code they include is already locked for the script engine so there is no need to create an extra lock for them.
+
+An example:
+```c++
+void __cdecl intercept::pre_init() {
+    //code
+}
+
+void __cdecl intercept::pre_start() {
+    //code
+}
+```
+
+Note:
+- Currently it's required to register new SQF commands during `pre_start`!
+- You should never overwrite `initFunctions.sqf`.
