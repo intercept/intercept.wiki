@@ -1,6 +1,6 @@
 ## RSQF
 
-RSQF or Registered SQFunction is a way to avoid callExtensions.
+RSQF or **Registered SQFunction** is a way to avoid callExtensions.
 You can register new "script commands" with your very own C++ implementation!
 
 ## How's it done
