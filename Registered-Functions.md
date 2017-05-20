@@ -24,7 +24,7 @@ game_value test_unary_fnc (game_value right_arg) {
 
 void __cdecl intercept::pre_start() {
     _unary_func_example = intercept::client::host::functions.register_sqf_function_unary(
-        std::string("testunary"),
+        "testunary",
         "Description",
         userFunctionWrapper<test_unary_fnc>,
         types::__internal::GameDataType::STRING, //Return type
@@ -42,7 +42,7 @@ game_value test_binary_fnc (game_value left_arg, game_value right_arg) {
 
 void __cdecl intercept::pre_start() {
     _binary_func_example = intercept::client::host::functions.register_sqf_function_binary(
-        std::string("testbinary"),
+        "testbinary",
         "Description",
         userFunctionWrapper<test_binary_fnc>,
         types::__internal::GameDataType::STRING, //Return type
