@@ -11,7 +11,19 @@ You can register nular, unary and binary commands which are also able to return 
 
 **Nular:**
 ```c++
-//TODO
+intercept::types::registered_sqf_function _nular_func_example; //Return value of register_sqf_function has to be stored for the lifetime of the registered function
+
+game_value test_nular_fnc () {
+    return "this is a test";
+}
+
+void __cdecl intercept::pre_start() {
+    _nular_func_example = intercept::client::host::functions.register_sqf_function_nular(
+        "testnular",
+        "Description",
+        userFunctionWrapper<test_nular_fnc>,
+        intercept::types::__internal::GameDataType::STRING); //Return type
+}
 ```
 
 **Unary:**
@@ -41,7 +53,7 @@ game_value test_binary_fnc (game_value left_arg, game_value right_arg) {
 }
 
 void __cdecl intercept::pre_start() {
-    _binary_func_example = intercept::client::host::functions.register_sqf_function_binary(
+    _binary_func_example = intercept::client::host::functions.register_sqf_function(
         "testbinary",
         "Description",
         userFunctionWrapper<test_binary_fnc>,
