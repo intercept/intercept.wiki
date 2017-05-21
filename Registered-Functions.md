@@ -6,6 +6,7 @@ You can register new "script commands" with your very own C++ implementation!
 ## How's it done
 
 You can register nular, unary and binary commands which are also able to return something. It is required to register them during `pre_start`, so that scripts compiling within the game can make use of them.
+Trying to register outside of `pre_start` will cause an exception to be thrown.
 
 ### Examples
 
