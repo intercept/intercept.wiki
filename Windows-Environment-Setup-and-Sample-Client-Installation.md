@@ -24,6 +24,8 @@ _Note: Ensure C++ Visual Studio modules are installed._
 
 ## Install Arma 3 Tools
 
+_Note: You may use some other PBO packer._
+
 To install this via Steam, go to the `Library` drop-down, click tools. In the list, select and download `Arma 3 Tools`. This is necessary to build the mod to allow the Intercept host to find our client.  
 
 ## Download and Install the Latest Release of Intercept
@@ -172,57 +174,57 @@ void follow_player(intercept::types::object& follower) {
     while (true) {
         //New scope to allow the thread_lock to lock and release each cycle
         {
-            //Blocks the renderer to allow the SQF engine to execute
+            // Blocks the renderer to allow the SQF engine to execute
             intercept::client::invoker_lock thread_lock; 
 
-            // get the player object and store it
+            // Get the player object and store it
             intercept::types::object player = intercept::sqf::player();
 
-            // get the position of the player, returned as a Vector3 in PositionAGLS format
+            // Get the position of the player, returned as a Vector3 in PositionAGLS format
             intercept::types::vector3 player_pos = intercept::sqf::get_pos(player);
 
-            //Calculate a new position near the player for our follower to move to
+            // Calculate a new position near the player for our follower to move to
             auto target_pos = intercept::types::vector3(player_pos.x + 5, player_pos.y + 3, player_pos.z);
 
-            //Move our follower
+            // Move our follower
             intercept::sqf::move_to(follower, target_pos);
 
-        } //thread_lock leaves scope and releases its lock
+        } // thread_lock leaves scope and releases its lock
 
-        //Wait one second
+        // Wait one second
         Sleep(1000);
     }
 }
 
 // This function is exported and is called by the host at the end of mission initialization.
 void __cdecl intercept::post_init() {
-    // get the player object and store it
+    // Get the player object and store it
     intercept::types::object player = intercept::sqf::player();
-    // get the position of the player, returned as a Vector3 in PositionAGLS format
+    // Get the position of the player, returned as a Vector3 in PositionAGLS format
     intercept::types::vector3 player_pos = intercept::sqf::get_pos(player);
 
-    //Calculate a new position near the player for our follower to spawn at
+    // Calculate a new position near the player for our follower to spawn at
     auto follower_start_pos = intercept::types::vector3(player_pos.x + 5, player_pos.y + 3, player_pos.z);
 
-    //Make a new group so that we can make a new unit
+    // Make a new group so that we can make a new unit
     intercept::types::group follower_group = intercept::sqf::create_group(intercept::sqf::east());
 
-    //Make our new unit
+    // Make our new unit
     intercept::types::object follower_unit = intercept::sqf::create_unit(follower_group, "O_G_Soldier_F", follower_start_pos);
     
-    //Stop our new friend from shooting at us or cowering in fear
-    intercept::sqf::disable_ai(follower_unit, "TARGET");
-    intercept::sqf::disable_ai(follower_unit, "AUTOTARGET");
-    intercept::sqf::disable_ai(follower_unit, "AUTOCOMBAT");
-    intercept::sqf::disable_ai(follower_unit, "CHECKVISIBLE");
+    // Stop our new friend from shooting at us or cowering in fear
+    intercept::sqf::disable_ai(follower_unit, intercept::sqf::ai_behaviour_types::TARGET);
+    intercept::sqf::disable_ai(follower_unit, intercept::sqf::ai_behaviour_types::AUTOTARGET);
+    intercept::sqf::disable_ai(follower_unit, intercept::sqf::ai_behaviour_types::AUTOCOMBAT);
+    intercept::sqf::disable_ai(follower_unit, intercept::sqf::ai_behaviour_types::CHECKVISIBLE);
 
-    //The doStop sqf function allows him to move independently from his group
+    // The doStop SQF function allows him to move independently from his group
     intercept::sqf::do_stop(follower_unit);
 
-    //Make a new thread
+    // Make a new thread
     std::thread follower_thread(follow_player, follower_unit);
     
-    //Allow that thread to execute independent of the Arma 3 thread
+    // Allow that thread to execute independent of the Arma 3 thread
     follower_thread.detach();
 }
 
