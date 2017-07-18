@@ -19,11 +19,11 @@ game_value test_nular_fnc () {
 }
 
 void __cdecl intercept::pre_start() {
-    _nular_func_example = intercept::client::host::functions.register_sqf_function_nular(
+    _nular_func_example = intercept::client::host::register_sqf_function(
         "testnular",
         "Description",
         userFunctionWrapper<test_nular_fnc>,
-        intercept::types::__internal::GameDataType::STRING); //Return type
+        intercept::types::GameDataType::STRING); //Return type
 }
 ```
 
@@ -36,12 +36,12 @@ game_value test_unary_fnc (game_value right_arg) {
 }
 
 void __cdecl intercept::pre_start() {
-    _unary_func_example = intercept::client::host::functions.register_sqf_function_unary(
+    _unary_func_example = intercept::client::host::register_sqf_function(
         "testunary",
         "Description",
         userFunctionWrapper<test_unary_fnc>,
-        types::__internal::GameDataType::STRING, //Return type
-        types::__internal::GameDataType::STRING); //Right Argument Type
+        types::GameDataType::STRING, //Return type
+        types::GameDataType::STRING); //Right Argument Type
 }
 ```
 
@@ -54,13 +54,13 @@ game_value test_binary_fnc (game_value left_arg, game_value right_arg) {
 }
 
 void __cdecl intercept::pre_start() {
-    _binary_func_example = intercept::client::host::functions.register_sqf_function(
+    _binary_func_example = intercept::client::host::register_sqf_function(
         "testbinary",
         "Description",
         userFunctionWrapper<test_binary_fnc>,
-        types::__internal::GameDataType::STRING, //Return type
-        types::__internal::GameDataType::STRING, //Left Argument Type
-        types::__internal::GameDataType::STRING); //Right Argument Type
+        types::GameDataType::STRING, //Return type
+        types::GameDataType::STRING, //Left Argument Type
+        types::GameDataType::STRING); //Right Argument Type
 }
 ```
 
