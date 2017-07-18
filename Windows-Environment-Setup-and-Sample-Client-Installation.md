@@ -299,9 +299,9 @@ class Intercept {
     class hello_intercept_project {
         class hello_intercept_plugin {
             pluginName = "hello_intercept";
-        }
-    }
-}
+        };
+    };
+};
 ```
 1. Save and close `config.cpp`
 
