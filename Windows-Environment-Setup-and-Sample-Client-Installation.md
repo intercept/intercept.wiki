@@ -227,24 +227,6 @@ void __cdecl intercept::post_init() {
     // Allow that thread to execute independent of the Arma 3 thread
     follower_thread.detach();
 }
-
-// Normal Windows DLL junk...
-BOOL APIENTRY DllMain(HMODULE hModule,
-                      DWORD  ul_reason_for_call,
-                      LPVOID lpReserved
-                     )
-{
-    switch (ul_reason_for_call)
-    {
-    case DLL_PROCESS_ATTACH:
-        break;
-    case DLL_THREAD_ATTACH:
-    case DLL_THREAD_DETACH:
-    case DLL_PROCESS_DETACH:
-        break;
-    }
-    return TRUE;
-}
 ```
 
 1. Next to the Debug Play Button, change the first drop-down to "Release":
