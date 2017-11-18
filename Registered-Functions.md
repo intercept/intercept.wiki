@@ -18,7 +18,7 @@ game_value test_nular_fnc () {
     return "this is a test";
 }
 
-void __cdecl intercept::pre_start() {
+void intercept::pre_start() {
     _nular_func_example = intercept::client::host::register_sqf_function(
         "testnular",
         "Description",
@@ -31,17 +31,17 @@ void __cdecl intercept::pre_start() {
 ```c++
 intercept::types::registered_sqf_function _unary_func_example; //Return value of register_sqf_function has to be stored for the lifetime of the registered function
 
-game_value test_unary_fnc (game_value right_arg) {
+game_value test_unary_fnc (game_value_parameter right_arg) {
     return "this is a test";
 }
 
-void __cdecl intercept::pre_start() {
+void intercept::pre_start() {
     _unary_func_example = intercept::client::host::register_sqf_function(
         "testunary",
         "Description",
         userFunctionWrapper<test_unary_fnc>,
-        types::GameDataType::STRING, //Return type
-        types::GameDataType::STRING); //Right Argument Type
+        intercept::types::GameDataType::STRING, //Return type
+        intercept::types::GameDataType::STRING); //Right Argument Type
 }
 ```
 
@@ -49,18 +49,18 @@ void __cdecl intercept::pre_start() {
 ```c++
 intercept::types::registered_sqf_function _binary_func_example; //Return value of register_sqf_function has to be stored for the lifetime of the registered function
 
-game_value test_binary_fnc (game_value left_arg, game_value right_arg) {
+game_value test_binary_fnc (game_value_parameter left_arg, game_value_parameter right_arg) {
     return "this is a test";
 }
 
-void __cdecl intercept::pre_start() {
+void intercept::pre_start() {
     _binary_func_example = intercept::client::host::register_sqf_function(
         "testbinary",
         "Description",
         userFunctionWrapper<test_binary_fnc>,
-        types::GameDataType::STRING, //Return type
-        types::GameDataType::STRING, //Left Argument Type
-        types::GameDataType::STRING); //Right Argument Type
+        intercept::types::GameDataType::STRING, //Return type
+        intercept::types::GameDataType::STRING, //Left Argument Type
+        intercept::types::GameDataType::STRING); //Right Argument Type
 }
 ```
 
