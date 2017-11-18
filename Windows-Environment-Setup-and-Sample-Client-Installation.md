@@ -165,7 +165,7 @@ We will make a client which spawns a new OPFOR unit, disables the AI, and has it
 #include "stdafx.h"
 
 // Required exported function to return API version
-int __cdecl intercept::api_version() {
+int intercept::api_version() {
     return 1;
 }
 
@@ -197,7 +197,7 @@ void follow_player(intercept::types::object& follower) {
 }
 
 // This function is exported and is called by the host at the end of mission initialization.
-void __cdecl intercept::post_init() {
+void intercept::post_init() {
     // Get the player object and store it
     intercept::types::object player = intercept::sqf::player();
     // Get the position of the player, returned as a Vector3 in PositionAGLS format
