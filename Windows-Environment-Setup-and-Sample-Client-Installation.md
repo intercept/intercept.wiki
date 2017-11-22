@@ -49,20 +49,14 @@ The Intercept library comes with two components:
 In Visual Studio 2017:
 1. Click File -> New -> Project
 1. The New Project window will open
-1. Click Installed -> Templates -> Visual C++ -> Win32
-1. Click Win32 Project in the center pane
+1. Click Installed -> Other Languages -> Visual C++ -> Windows Desktop
+1. Click Dynamic-Link Library (DLL) in the center pane
 
 At the bottom of the New Project window
 1. Name: `Hello_Intercept`
 1. Location: default location provide by Visual Studio, should be located in `..\Documents\Visual Studio 2017\Hello_Intercept`
 1. Solution name: `Hello_Intercept`
-
 1. Press OK
-1. The Win32 Application Wizard will open
-1. Press Next to move to the Application Settings page
-1. Application Type: DLL
-    - Ensure only pre-compiled header is checked
-1. Press Finish to close the Win32 Application Wizard and complete project creation
 
 ## Configuring the Visual Studio 2017 Project
 
@@ -92,6 +86,11 @@ Next, still under C/C++ click Language
 1. Click the "C++ Language Standard" value
 1. Press the drop-down button
 1. Change to "ISO C++ Latest Draft Standard (/std:c++latest)"
+
+Next, still under C/C++ click Code Generation
+1. Click the "Runtime Library" value
+1. Press the drop-down button
+1. Change to "Multi Threaded (/MT)"
 1. Collapse the C/C++ category in the left pane
 
 Expand the Linker category
@@ -102,8 +101,7 @@ Expand the Linker category
 1. Press OK
 
 At the top of the screen, change Platform to "Win32"
-1. Ensure the General tab of the Linker category is still selected
-1. Click General
+1. Click General in the Linker category
 1. Click the "Additional Library Directories" value
 1. Click the drop-down button
 1. Click Edit
@@ -307,9 +305,9 @@ We have built and installed the minimal client extension mod.
 
 1. Start Arma 3 and open the EDEN editor
 1. Load into the Virtual Reality map
-1. Place a playable BluFor unit down
+1. Place a playable BLUFOR unit down
 1. Start the map in single player mode
 
-You should notice the new unit that has spawned, and it should move along with with you as if it were information with you
+You should notice the new unit that has spawned, and it should move along with with you as if it were in formation with you
 
 Happy Intercepting!
