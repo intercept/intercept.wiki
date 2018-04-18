@@ -1,5 +1,3 @@
-# Getting Started
-
 This guide will get a user from zero to having Intercept up and working within their Arma 3 development environment
  
 ## Requirements:
