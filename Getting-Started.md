@@ -12,8 +12,7 @@ This guide will get a user from zero to having Intercept up and working within t
 - Intercept Host mod installed
 - Visual Studio 2017 project environment configured to build an Intercept client
 - Minimal mod created for Intercept host to find and load sample client
-- Sample client built
-- Sample client installed
+- Sample plugin built and installed
  
 ## Install Visual Studio 2017
 
