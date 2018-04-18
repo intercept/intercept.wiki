@@ -37,7 +37,10 @@ If you would prefer to install from source, please see [Building and installing 
 ### Download the latest release and Install it
 
 You can download the last released version of the library, which can be found [here](https://github.com/intercept/intercept/releases/latest) (You want the intercept_host file).
+
 Alternatively you can retrieve the latest build from master branch [here](https://ci.appveyor.com/api/projects/Glowbal/intercept/artifacts/intercept_host.zip?branch=master)
+
+_NOTE: currently downloading the latest build from master branch is recommended as the releases are lagging a behind a bit_
 
 You then install it like any other Arma mod by moving the `@intercept` directory to your Arma directory.
 
@@ -64,25 +67,27 @@ We will make a client which spawns a new OPFOR unit, disables the AI, and has it
 
 Inside `main.cpp` add the following code:
 ```c++
+using namespace intercept;
+
 // Our custom function, instructing our follower unit to move to a location near the player every second
-void follow_player(intercept::types::object& follower) {
+void follow_player(object follower) {
     while (true) {
         //New scope to allow the thread_lock to lock and release each cycle
         {
             // Blocks the renderer to allow the SQF engine to execute
-            intercept::client::invoker_lock thread_lock; 
+            client::invoker_lock thread_lock;
 
             // Get the player object and store it
-            intercept::types::object player = intercept::sqf::player();
+            auto player = sqf::player();
 
             // Get the position of the player, returned as a Vector3 in PositionAGLS format
-            intercept::types::vector3 player_pos = intercept::sqf::get_pos(player);
+            auto player_pos = sqf::get_pos(player);
 
             // Calculate a new position near the player for our follower to move to
-            auto target_pos = intercept::types::vector3(player_pos.x + 5, player_pos.y + 3, player_pos.z);
+            vector3 target_pos(player_pos.x + 5, player_pos.y + 3, player_pos.z);
 
             // Move our follower
-            intercept::sqf::move_to(follower, target_pos);
+            sqf::move_to(follower, target_pos);
 
         } // thread_lock leaves scope and releases its lock
 
@@ -94,31 +99,31 @@ void follow_player(intercept::types::object& follower) {
 // This function is exported and is called by the host at the end of mission initialization.
 void intercept::post_init() {
     // Get the player object and store it
-    intercept::types::object player = intercept::sqf::player();
+    auto player = sqf::player();
     // Get the position of the player, returned as a Vector3 in PositionAGLS format
-    intercept::types::vector3 player_pos = intercept::sqf::get_pos(player);
+    auto player_pos = sqf::get_pos(player);
 
     // Calculate a new position near the player for our follower to spawn at
-    auto follower_start_pos = intercept::types::vector3(player_pos.x + 5, player_pos.y + 3, player_pos.z);
+    vector3 follower_start_pos(player_pos.x + 5, player_pos.y + 3, player_pos.z);
 
     // Make a new group so that we can make a new unit
-    intercept::types::group follower_group = intercept::sqf::create_group(intercept::sqf::east());
+    auto follower_group = sqf::create_group(sqf::east());
 
     // Make our new unit
-    intercept::types::object follower_unit = intercept::sqf::create_unit(follower_group, "O_G_Soldier_F", follower_start_pos);
-    
+    auto follower_unit = sqf::create_unit(follower_group, "O_G_Soldier_F", follower_start_pos);
+
     // Stop our new friend from shooting at us or cowering in fear
-    intercept::sqf::disable_ai(follower_unit, intercept::sqf::ai_behaviour_types::TARGET);
-    intercept::sqf::disable_ai(follower_unit, intercept::sqf::ai_behaviour_types::AUTOTARGET);
-    intercept::sqf::disable_ai(follower_unit, intercept::sqf::ai_behaviour_types::AUTOCOMBAT);
-    intercept::sqf::disable_ai(follower_unit, intercept::sqf::ai_behaviour_types::CHECKVISIBLE);
+    sqf::disable_ai(follower_unit, sqf::ai_behaviour_types::TARGET);
+    sqf::disable_ai(follower_unit, sqf::ai_behaviour_types::AUTOTARGET);
+    sqf::disable_ai(follower_unit, sqf::ai_behaviour_types::AUTOCOMBAT);
+    sqf::disable_ai(follower_unit, sqf::ai_behaviour_types::CHECKVISIBLE);
 
     // The doStop SQF function allows him to move independently from his group
-    intercept::sqf::do_stop(follower_unit);
+    sqf::do_stop(follower_unit);
 
     // Make a new thread
     std::thread follower_thread(follow_player, follower_unit);
-    
+
     // Allow that thread to execute independent of the Arma 3 thread
     follower_thread.detach();
 }
