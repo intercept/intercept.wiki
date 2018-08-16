@@ -6,6 +6,7 @@ This guide will get a user from zero to having Intercept up and working within t
 - Latest version of CBA is installed and enabled as a mod [CBA releases can be found here](https://github.com/CBATeam/CBA_A3/releases)
 - A working knowledge of C++
 - Knowledge of how to install and activate non-workshop mods in Arma 3
+- Disabled Battleye Anti-Cheat because it would block your non-whitelisted plugin.
 
 ## Outcome:
 
