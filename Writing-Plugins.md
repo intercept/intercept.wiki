@@ -6,11 +6,11 @@ The nice thing about this setup is that clients are very disconnected, implement
 
 ### Writing your Plugin
 
-Writing plugins for intercept is currently limited to C++. What you want to do is to setup a DLL project of your liking and add:
+Writing plugins for intercept is currently limited to C++. What you want to do is to set up a DLL project of your liking and add:
 ```c++
 #include "intercept.hpp"
 ```
-to your files (your should be familiar with this).
+to your files (you should be familiar with this).
 
 ### Loading Plugins
 
@@ -21,20 +21,16 @@ This goes into your PBO's `config.cpp`:
 class Intercept {
     class mysupercewl_project {
         class mysupercewl_plugin {
-            pluginName = "mysupercewlplugin";
+            pluginName = "myInterceptPlugin";
         }
     }
 }
 ```
 
-Intercept will try to load "mysupercewl.dll" from all of the following directories until it has found it.
+Intercept will try to load `myInterceptPlugin.dll` (in 32bit Arma) or `myInterceptPlugin_x64.dll` (in 64bit Arma) from any of the following directories until it has found it.
 ```
 %ArmaRootFolder%\intercept\
 %ArmaRootFolder%\*\intercept\
-%ArmaRootFolder%\Expansion\intercept\
-%ArmaRootFolder%\Mark\intercept\
-%ArmaRootFolder%\Heli\intercept\
-%ArmaRootFolder%\Kart\intercept\
 ```
 
 - `*` is a placeholder for any loaded mod folder name.
@@ -49,15 +45,15 @@ Any code they include is already locked for the script engine so there is no nee
 
 An example:
 ```c++
-void __cdecl intercept::pre_init() {
+void intercept::pre_init() {
     //code
 }
 
-void __cdecl intercept::pre_start() {
+void intercept::pre_start() {
     //code
 }
 ```
 
 Note:
-- Currently it's required to register new SQF commands during `pre_start`!
+- If you want to register new SQF commands it's only available during `pre_start`!
 - You should never overwrite `initFunctions.sqf`.
