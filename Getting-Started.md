@@ -36,7 +36,7 @@ If you would prefer to install from source, please see [Building and installing 
 
 You can download the last released version of the library, which can be found [here](https://github.com/intercept/intercept/releases/latest) (You want the intercept_host file).
 
-Alternatively you can retrieve the latest build from master branch [here](https://ci.appveyor.com/api/projects/Glowbal/intercept/artifacts/intercept_host.zip?branch=master)
+Alternatively you can retrieve the latest build from master branch [here](https://github.com/intercept/intercept/actions)
 
 _NOTE: currently downloading the latest build from master branch is recommended as the releases are lagging a behind a bit_
 
