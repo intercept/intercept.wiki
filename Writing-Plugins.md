@@ -37,6 +37,20 @@ Intercept will try to load `myInterceptPlugin.dll` (in 32bit Arma) or `myInterce
 - This could be any folder that was given in `-mod` or `-serverMod` startup parameters
 - Note: This also includes Steam Workshop folders!
 
+### Loading and Unloading Plugins Dynamically
+
+It is possible to unload and load the plugins while the game is running. Note that some features, such as RSQF, can only be initialized at pre-start. Thus this feature must be used with care, otherwise it might cause the game to crash.
+Loading:
+```sqf
+private _pluginName = "MyInterceptPlugin"; // Name of the plugin without the _x64 suffix
+"intercept" callExtension ("load_extension:" + _pluginName);
+```
+Unloading:
+```sqf
+private _pluginName = "MyInterceptPlugin"; // Name of the plugin without the _x64 suffix
+"intercept" callExtension ("unload_extension:" + _pluginName);
+```
+
 ### Events
 
 By default intercept supports certain events such as: `preStart`, `preInit` and `postInit`. These functions can be implemented by each plugin and all of them will be called.
