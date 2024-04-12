@@ -69,7 +69,7 @@ We are running [Travis CI](https://travis-ci.org/intercept/intercept) to perform
 
 We are also compiling the source on [AppVeyor](https://ci.appveyor.com/project/Glowbal/intercept) on every push to master and pull requests. This will help us identify possible linker and/or compiler errors.
 
-## Wiki to Struct
+## Converting Bohemia Interactive Wiki Texts to Struct
 When the return value of a script command is an array in a specific format, we commonly use structs to make the return value more user friendly to use. You can use the Bohemia Interactive wiki to see if the return value of a command uses a pattern.
 To make it easier to convert the wiki text to a struct, you can use the following Python script (requires Python 3.7+). Please note that this script is not foolproof, so double check that the struct is correct.
 The following example creates a struct for the return value of the [getEntityInfo](https://community.bistudio.com/wiki/getEntityInfo) command:
