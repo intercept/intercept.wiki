@@ -12,14 +12,14 @@ Trying to register outside of `pre_start` will cause an exception to be thrown.
 
 **Nular:**
 ```c++
-intercept::types::registered_sqf_function _nular_func_example; //Return value of register_sqf_function has to be stored for the lifetime of the registered function
+intercept::types::registered_sqf_function _nular_func_example; //Return value of register_sqf_command has to be stored for the lifetime of the registered function
 
 game_value test_nular_fnc () {
     return "this is a test";
 }
 
 void intercept::pre_start() {
-    _nular_func_example = intercept::client::host::register_sqf_function(
+    _nular_func_example = intercept::client::host::register_sqf_command(
         "testnular",
         "Description",
         userFunctionWrapper<test_nular_fnc>,
@@ -29,14 +29,14 @@ void intercept::pre_start() {
 
 **Unary:**
 ```c++
-intercept::types::registered_sqf_function _unary_func_example; //Return value of register_sqf_function has to be stored for the lifetime of the registered function
+intercept::types::registered_sqf_function _unary_func_example; //Return value of register_sqf_command has to be stored for the lifetime of the registered function
 
 game_value test_unary_fnc (game_value_parameter right_arg) {
     return "this is a test";
 }
 
 void intercept::pre_start() {
-    _unary_func_example = intercept::client::host::register_sqf_function(
+    _unary_func_example = intercept::client::host::register_sqf_command(
         "testunary",
         "Description",
         userFunctionWrapper<test_unary_fnc>,
@@ -47,14 +47,14 @@ void intercept::pre_start() {
 
 **Binary:**
 ```c++
-intercept::types::registered_sqf_function _binary_func_example; //Return value of register_sqf_function has to be stored for the lifetime of the registered function
+intercept::types::registered_sqf_function _binary_func_example; //Return value of register_sqf_command has to be stored for the lifetime of the registered function
 
 game_value test_binary_fnc (game_value_parameter left_arg, game_value_parameter right_arg) {
     return "this is a test";
 }
 
 void intercept::pre_start() {
-    _binary_func_example = intercept::client::host::register_sqf_function(
+    _binary_func_example = intercept::client::host::register_sqf_command(
         "testbinary",
         "Description",
         userFunctionWrapper<test_binary_fnc>,
